@@ -1,26 +1,6 @@
-# Testeye: from a trained model to a working Orange Pi
+# Testeye
 
-Testeye runs your YOLO model on an Orange Pi with a USB camera, works out where each detected object is on the floor (in meters), and sends that to the roboRIO over NetworkTables. This guide takes you from a trained `best.pt` to the Pi detecting objects and the robot receiving them.
-
-There are five steps:
-
-1. **Windows PC:** convert the model for the Pi's NPU
-2. **Copy** the folder to the Pi
-3. **Orange Pi:** run the installer
-4. **Browser:** check it and calibrate the floor
-5. **Robot code:** add the subsystem
-
----
-
-## What you need
-
-- **Orange Pi 5 / 5B / 5 Plus (RK3588)** running an Orange Pi OS or Ubuntu/Debian image that includes the RKNPU driver. Other Rockchip boards work, just slower.
-- **A USB camera** that supports MJPG. 60 fps is ideal.
-- **A Windows PC** with this folder on it, including your trained **`best.pt`**.
-- **Internet on the Pi** during the install. Plug it into a home or school router, not the robot radio.
-- **SSH access to the Pi** (`ssh orangepi@<pi-ip>`), or a keyboard and monitor plugged into it.
-
----
+Custom vision pipeline for yolo object detection for FRC. Have it be noted that part of the project was generated with claude, (the web gui, distortion, some optimizations, and the docs)
 
 ## 1. Convert the model (Windows PC)
 
@@ -43,7 +23,7 @@ When it finishes, the folder contains:
 
 The installer in step 3 uses both, so the model, the toolkit and the Pi's runtime library are always the same version. A mismatch between them is the most common reason a model won't load.
 
-**Options** (start with the defaults and get them working first):
+**Options** (currently no testing or best options have been done):
 
 ```powershell
 .\prepare_rknn.ps1 -ImageSize 480                                  # faster; check that far objects are still found
@@ -71,8 +51,6 @@ With the Pi on a network **with internet**:
 cd ~/testeye_install
 sudo bash setup_orangepi.sh
 ```
-
-The team number is built in as **2767** (roboRIO at `10.27.67.2`). The installer's only question is whether to add the fixed robot-network address **`10.27.67.11`**: say yes, so you always know where the dashboard is.
 
 It takes 5–15 minutes the first time. It:
 
