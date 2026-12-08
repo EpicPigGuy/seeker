@@ -1,0 +1,28 @@
+# Start the vision pipeline at boot on the Orange Pi.
+#   sudo cp testeye.service /etc/systemd/system/ && sudo systemctl enable --now testeye
+#   journalctl -u testeye -f          # live log
+# EDIT: WorkingDirectory / ExecStart paths if your folder isn't /home/orangepi/camera.
+#
+# Team number: set it on the dashboard (saved across reboots), or put it here as
+# TESTEYE_TEAM=1234. The dashboard value wins when it isn't 0.
+#
+# Running as root (the default for a system service) lets webgui.py lock the CPU/NPU
+# clocks. Settings and calibration are saved in WorkingDirectory, so it must be writable.
+# Don't pass --width/--height/--fps here unless you want them to override what you set
+# on the dashboard at every boot.
+[Unit]
+Description=Testeye vision pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/orangepi/camera
+Environment=TESTEYE_TEAM=2767
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/orangepi/camera/webgui.py
+Restart=always
+RestartSec=1
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target

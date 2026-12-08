@@ -1,0 +1,181 @@
+===== prepare_rknn Tue Nov  3 18:11:06 EST 2026 =====
+
+==> Linux packages (first time only)
+    OK
+
+==> Python 3.11 environment
+downloading uv 0.13.7 x86_64-unknown-linux-gnu
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+Creating virtual environment with seed packages at: /root/testeye_rknn_venv
+ + packaging==26.3
+ + pip==26.3
+ + setuptools==84.2.1
+ + wheel==0.48.0
+Activate with: source /root/testeye_rknn_venv/bin/activate
+    OK  Python 3.11.18
+
+==> ultralytics + rknn-toolkit2 2.3.2 (first time: 10-20 minutes)
+Using Python 3.11.18 environment at: /root/testeye_rknn_venv
+Resolved 51 packages in 6.09s
+Downloading torchvision (1.6MiB)
+Downloading numpy (17.4MiB)
+Downloading pillow (6.8MiB)
+Downloading networkx (2.0MiB)
+Downloading torch (186.0MiB)
+Downloading setuptools (1.0MiB)
+Downloading matplotlib (9.4MiB)
+Downloading fonttools (5.2MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading polars-runtime-32 (51.4MiB)
+Downloading scipy (33.7MiB)
+Downloading onnxruntime (17.3MiB)
+Downloading opencv-python (60.1MiB)
+Downloading sympy (6.0MiB)
+Downloading rknn-toolkit2 (37.7MiB)
+Downloading ml-dtypes (4.8MiB)
+Downloading ultralytics (1.4MiB)
+Downloading onnx (18.2MiB)
+ Downloaded torchvision
+ Downloaded setuptools
+ Downloaded kiwisolver
+ Downloaded ultralytics
+ Downloaded networkx
+ Downloaded ml-dtypes
+ Downloaded fonttools
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded onnxruntime
+ Downloaded numpy
+ Downloaded onnx
+ Downloaded scipy
+ Downloaded rknn-toolkit2
+ Downloaded polars-runtime-32
+ Downloaded opencv-python
+ Downloaded torch
+Prepared 50 packages in 2m 14s
+Uninstalled 1 package in 14ms
+Installed 50 packages in 763ms
+ + anyio==4.16.0
+ + certifi==2026.10.23
+ + charset-normalizer==3.5.2
+ + colorama==0.4.6
+ + contourpy==1.3.3
+ + cycler==0.12.1
+ + fast-histogram==0.14
+ + filelock==4.2.7
+ + flatbuffers==25.12.19
+ + fonttools==4.68.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + idna==3.20
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + ml-dtypes==0.5.4
+ + mpmath==1.3.0
+ + networkx==3.6.1
+ + numpy==1.26.4
+ + nvidia-ml-py==13.615.71
+ + onnx==1.22.0
+ + onnxruntime==1.26.0
+ + onnxslim==0.1.98
+ + opencv-python==4.11.0.86
+ + pillow==13.0.0
+ + polars==2.1.0
+ + polars-runtime-32==2.1.0
+ + protobuf==4.25.4
+ + psutil==7.2.2
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + requests==2.34.2
+ + rknn-toolkit2==2.3.2
+ + ruamel-yaml==0.19.1
+ + scipy==1.17.1
+ - setuptools==84.2.1
+ + setuptools==81.0.0
+ + sympy==1.14.0
+ + torch==2.4.0+cpu
+ + torchvision==0.19.0+cpu
+ + tqdm==4.70.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + ultralytics==8.4.201
+ + ultralytics-platform==0.1.102
+ + ultralytics-thop==2.2.4
+ + urllib3==2.8.0
+    OK  rknn-toolkit2 2.3.2, ultralytics 8.4.201
+
+==> Preparing the build folder
+
+==> Converting best.pt to RKNN for rk3588 at 640px (FP16)
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+Ultralytics 8.4.201 🚀 Python-3.11.18 torch-2.4.0+cpu CPU (Intel Core i7-1065G7 1.30GHz)
+💡 ProTip: Export to OpenVINO format for best performance on Intel hardware. Learn more at https://docs.ultralytics.com/integrations/openvino
+Model summary (fused): 73 layers, 3,005,843 parameters, 0 gradients, 8.1 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'best.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 5, 8400) (5.9 MB)
+[31m[1mrequirements:[0m Ultralytics requirement ['onnx>=1.16.1,<1.19.0'] not found, attempting AutoUpdate...
+Using Python 3.11.18 environment at: /root/testeye_rknn_venv
+Resolved 4 packages in 584ms
+Downloading onnx (16.8MiB)
+ Downloaded onnx
+Prepared 1 package in 4.07s
+Uninstalled 1 package in 462ms
+Installed 1 package in 501ms
+ - onnx==1.22.0
+ + onnx==1.18.0
+
+[31m[1mrequirements:[0m AutoUpdate success ✅ 5.9s
+WARNING ⚠️ [31m[1mrequirements:[0m [1mRestart runtime or rerun command for updates to take effect[0m
+
+
+[34m[1mONNX:[0m starting export with onnx 1.18.0 opset 19...
+[0;93m2026-11-03 18:14:52.420386468 [W:onnxruntime:Default, device_discovery.cc:283 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:93 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 8.9s, saved as 'best.onnx' (11.7 MB)
+
+[34m[1mRKNN:[0m starting export with rknn-toolkit2...
+/root/testeye_rknn_venv/lib/python3.11/site-packages/rknn/api/rknn.py:51: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  self.rknn_base = RKNNBase(cur_path, verbose)
+I rknn-toolkit2 version: 2.3.2
+I Loading :   0%|                                                           | 0/144 [00:00<?, ?it/s]I Loading : 100%|██████████████████████████████████████████████| 144/144 [00:00<00:00, 24431.85it/s]
+I OpFusing 0:   0%|                                                         | 0/100 [00:00<?, ?it/s]I OpFusing 0:   0%|                                                         | 0/100 [00:00<?, ?it/s]I OpFusing 0:   1%|▍                                               | 1/100 [00:00<00:00, 555.61it/s]I OpFusing 0:   2%|▉                                               | 2/100 [00:00<00:00, 615.27it/s]I OpFusing 0:   3%|█▍                                              | 3/100 [00:00<00:00, 483.66it/s]I OpFusing 0:   4%|█▉                                              | 4/100 [00:00<00:00, 508.45it/s]I OpFusing 0:   6%|██▉                                             | 6/100 [00:00<00:00, 463.21it/s]I OpFusing 0:   7%|███▎                                            | 7/100 [00:00<00:00, 440.96it/s]I OpFusing 0:   8%|███▊                                            | 8/100 [00:00<00:00, 457.01it/s]I OpFusing 0:   9%|████▎                                           | 9/100 [00:00<00:00, 459.88it/s]I OpFusing 0:  10%|████▋                                          | 10/100 [00:00<00:00, 487.55it/s]I OpFusing 0:  11%|█████▏                                         | 11/100 [00:00<00:00, 499.27it/s]I OpFusing 0:  12%|█████▋                                         | 12/100 [00:00<00:00, 500.13it/s]I OpFusing 0:  14%|██████▌                                        | 14/100 [00:00<00:00, 477.69it/s]I OpFusing 0:  15%|███████                                        | 15/100 [00:00<00:00, 467.68it/s]I OpFusing 0:  16%|███████▌                                       | 16/100 [00:00<00:00, 477.27it/s]I OpFusing 0:  18%|████████▍                                      | 18/100 [00:00<00:00, 499.31it/s]I OpFusing 0:  19%|████████▉                                      | 19/100 [00:00<00:00, 510.87it/s]I OpFusing 0:  20%|█████████▍                                     | 20/100 [00:00<00:00, 507.26it/s]I OpFusing 0:  21%|█████████▊                                     | 21/100 [00:00<00:00, 516.02it/s]I OpFusing 0:  23%|██████████▊                                    | 23/100 [00:00<00:00, 526.67it/s]I OpFusing 0:  24%|███████████▎                                   | 24/100 [00:00<00:00, 488.65it/s]I OpFusing 0:  25%|███████████▊                                   | 25/100 [00:00<00:00, 467.03it/s]I OpFusing 0:  27%|████████████▋                                  | 27/100 [00:00<00:00, 472.06it/s]I OpFusing 0:  28%|█████████████▏                                 | 28/100 [00:00<00:00, 478.89it/s]I OpFusing 0:  30%|██████████████                                 | 30/100 [00:00<00:00, 485.23it/s]I OpFusing 0:  34%|███████████████▉                               | 34/100 [00:00<00:00, 497.65it/s]I OpFusing 0:  36%|████████████████▉                              | 36/100 [00:00<00:00, 502.33it/s]I OpFusing 0:  37%|█████████████████▍                             | 37/100 [00:00<00:00, 504.70it/s]I OpFusing 0:  39%|██████████████████▎                            | 39/100 [00:00<00:00, 526.27it/s]I OpFusing 0:  40%|██████████████████▊                            | 40/100 [00:00<00:00, 526.12it/s]I OpFusing 0:  43%|████████████████████▏                          | 43/100 [00:00<00:00, 538.53it/s]I OpFusing 0:  44%|████████████████████▋                          | 44/100 [00:00<00:00, 524.70it/s]I OpFusing 0:  45%|█████████████████████▏                         | 45/100 [00:00<00:00, 526.93it/s]I OpFusing 0:  47%|██████████████████████                         | 47/100 [00:00<00:00, 533.09it/s]I OpFusing 0:  48%|██████████████████████▌                        | 48/100 [00:00<00:00, 534.22it/s]I OpFusing 0:  50%|███████████████████████▌                       | 50/100 [00:00<00:00, 545.00it/s]I OpFusing 0:  52%|████████████████████████▍                      | 52/100 [00:00<00:00, 537.92it/s]I OpFusing 0:  53%|████████████████████████▉                      | 53/100 [00:00<00:00, 538.52it/s]I OpFusing 0:  55%|█████████████████████████▊                     | 55/100 [00:00<00:00, 542.68it/s]I OpFusing 0:  57%|██████████████████████████▊                    | 57/100 [00:00<00:00, 554.90it/s]I OpFusing 0:  58%|███████████████████████████▎                   | 58/100 [00:00<00:00, 555.24it/s]I OpFusing 0:  60%|████████████████████████████▏                  | 60/100 [00:00<00:00, 563.49it/s]I OpFusing 0:  62%|█████████████████████████████▏                 | 62/100 [00:00<00:00, 576.13it/s]I OpFusing 0:  64%|██████████████████████████████                 | 64/100 [00:00<00:00, 585.88it/s]I OpFusing 0:  65%|██████████████████████████████▌                | 65/100 [00:00<00:00, 579.11it/s]I OpFusing 0:  67%|███████████████████████████████▍               | 67/100 [00:00<00:00, 578.37it/s]I OpFusing 0:  69%|████████████████████████████████▍              | 69/100 [00:00<00:00, 580.60it/s]I OpFusing 0:  71%|█████████████████████████████████▎             | 71/100 [00:00<00:00, 592.31it/s]I OpFusing 0:  73%|██████████████████████████████████▎            | 73/100 [00:00<00:00, 599.15it/s]I OpFusing 0:  75%|███████████████████████████████████▎           | 75/100 [00:00<00:00, 611.21it/s]I OpFusing 0:  77%|████████████████████████████████████▏          | 77/100 [00:00<00:00, 615.72it/s]I OpFusing 0:  79%|█████████████████████████████████████▏         | 79/100 [00:00<00:00, 627.23it/s]I OpFusing 0:  82%|██████████████████████████████████████▌        | 82/100 [00:00<00:00, 631.24it/s]I OpFusing 0:  83%|███████████████████████████████████████        | 83/100 [00:00<00:00, 620.98it/s]I OpFusing 0:  85%|███████████████████████████████████████▉       | 85/100 [00:00<00:00, 559.05it/s]I OpFusing 0:  85%|███████████████████████████████████████▉       | 85/100 [00:00<00:00, 550.10it/s]I OpFusing 0:  89%|█████████████████████████████████████████▊     | 89/100 [00:00<00:00, 558.87it/s]I OpFusing 0:  94%|████████████████████████████████████████████▏  | 94/100 [00:00<00:00, 557.20it/s]I OpFusing 0:  96%|█████████████████████████████████████████████  | 96/100 [00:00<00:00, 565.03it/s]I OpFusing 0:  98%|██████████████████████████████████████████████ | 98/100 [00:00<00:00, 523.19it/s]I OpFusing 0:  87%|████████████████████████████████████████▉      | 87/100 [00:00<00:00, 321.11it/s]I OpFusing 0:  98%|██████████████████████████████████████████████ | 98/100 [00:00<00:00, 344.09it/s]I OpFusing 0:  88%|█████████████████████████████████████████▎     | 88/100 [00:00<00:00, 231.15it/s]I OpFusing 0:  89%|█████████████████████████████████████████▊     | 89/100 [00:00<00:00, 185.70it/s]I OpFusing 0: 100%|██████████████████████████████████████████████| 100/100 [00:00<00:00, 176.36it/s]I OpFusing 1 :   0%|                                                        | 0/100 [00:00<?, ?it/s]I OpFusing 1 :  88%|████████████████████████████████████████▍     | 88/100 [00:00<00:00, 146.42it/s]I OpFusing 1 :  88%|████████████████████████████████████████▍     | 88/100 [00:00<00:00, 145.63it/s]I OpFusing 1 :  89%|████████████████████████████████████████▉     | 89/100 [00:00<00:00, 147.09it/s]I OpFusing 1 :  90%|█████████████████████████████████████████▍    | 90/100 [00:00<00:00, 148.59it/s]I OpFusing 1 :  90%|█████████████████████████████████████████▍    | 90/100 [00:00<00:00, 148.34it/s]I OpFusing 1 :  92%|██████████████████████████████████████████▎   | 92/100 [00:00<00:00, 151.52it/s]I OpFusing 1 :  91%|█████████████████████████████████████████▊    | 91/100 [00:00<00:00, 149.69it/s]I OpFusing 1 :  92%|██████████████████████████████████████████▎   | 92/100 [00:00<00:00, 151.13it/s]I OpFusing 1 :  93%|██████████████████████████████████████████▊   | 93/100 [00:00<00:00, 152.17it/s]I OpFusing 1 :  97%|████████████████████████████████████████████▌ | 97/100 [00:00<00:00, 157.47it/s]I OpFusing 1 :  89%|████████████████████████████████████████▉     | 89/100 [00:00<00:00, 125.52it/s]I OpFusing 1 :  92%|██████████████████████████████████████████▎   | 92/100 [00:00<00:00, 128.64it/s]I OpFusing 1 : 100%|█████████████████████████████████████████████| 100/100 [00:00<00:00, 123.86it/s]I OpFusing 0 :   0%|                                                        | 0/100 [00:00<?, ?it/s]I OpFusing 0 :  79%|█████████████████████████████████████▏         | 79/100 [00:00<00:00, 92.90it/s]I OpFusing 0 :  81%|██████████████████████████████████████         | 81/100 [00:00<00:00, 95.15it/s]I OpFusing 0 :  83%|███████████████████████████████████████        | 83/100 [00:00<00:00, 97.34it/s]I OpFusing 0 :  83%|███████████████████████████████████████        | 83/100 [00:00<00:00, 97.30it/s]I OpFusing 0 :  85%|███████████████████████████████████████▉       | 85/100 [00:00<00:00, 99.49it/s]I OpFusing 0 :  89%|████████████████████████████████████████▉     | 89/100 [00:00<00:00, 104.06it/s]I OpFusing 0 :  90%|█████████████████████████████████████████▍    | 90/100 [00:00<00:00, 104.93it/s]I OpFusing 0 :  92%|██████████████████████████████████████████▎   | 92/100 [00:00<00:00, 107.08it/s]I OpFusing 0 :  93%|██████████████████████████████████████████▊   | 93/100 [00:00<00:00, 107.38it/s]I OpFusing 0 :  98%|█████████████████████████████████████████████ | 98/100 [00:00<00:00, 112.14it/s]I OpFusing 0 :  91%|██████████████████████████████████████████▊    | 91/100 [00:00<00:00, 96.51it/s]I OpFusing 0 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 98.18it/s]I OpFusing 1 :   0%|                                                        | 0/100 [00:01<?, ?it/s]I OpFusing 1 :  89%|█████████████████████████████████████████▊     | 89/100 [00:01<00:00, 84.78it/s]I OpFusing 1 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 89.60it/s]I OpFusing 0 :   0%|                                                        | 0/100 [00:01<?, ?it/s]I OpFusing 0 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 84.58it/s]I OpFusing 1 :   0%|                                                        | 0/100 [00:01<?, ?it/s]I OpFusing 1 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 81.84it/s]I OpFusing 2 :   0%|                                                        | 0/100 [00:01<?, ?it/s]I OpFusing 2 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 81.10it/s]I OpFusing 2 : 100%|██████████████████████████████████████████████| 100/100 [00:01<00:00, 55.56it/s]
+I rknn building ...
+I rknn building done.
+
+
+
+
+
+
+[34m[1mRKNN:[0m export success ✅ 12.9s, saved as '/root/testeye_rknn_build/best_rknn_model' (7.5 MB)
+
+Export complete (13.2s)
+Results saved to [1m/root/testeye_rknn_build/best_rknn_model[0m
+Predict:         yolo predict task=detect model=/root/testeye_rknn_build/best_rknn_model imgsz=640 quantize=16
+Validate:        yolo val task=detect model=/root/testeye_rknn_build/best_rknn_model imgsz=640  quantize=16
+Visualize:       https://netron.app
+
+Exported RKNN model to: /root/testeye_rknn_build/best_rknn_model  (target rk3588, imgsz 640)
+Copy that whole folder to the Orange Pi next to webgui.py, then just run:
+    python webgui.py
+(or explicitly: python webgui.py --model best_rknn_model)
+The rknn runtime on the Pi must match the toolkit version used here; if you see
+'Invalid RKNN model version', replace /usr/lib/librknnrt.so on the Pi with the matching file.
+
+==> Copying the model back to Windows as best_rknn_model
+    OK  best-rk3588.rknn
+metadata.yaml
+
+==> Downloading the matching Orange Pi runtime files into pi_runtime
+    OK  librknnrt.so (librknnrt version: 2.3.2)
+    OK  5 file(s)
+

@@ -1,0 +1,13 @@
+SETUP:
+1. Put best.pt (or best_rknn_model on the Orange Pi) next to webgui.py.
+2. Run: python webgui.py   (or install testeye.service so it starts at boot)
+3. Open http://<pi-ip>:5801 and set the team number + camera settings.
+4. Open the Calibration page (http://<pi-ip>:5801/calibrate):
+   - optional: lens correction with a printed checkerboard (once per camera/resolution)
+   - ground points: tape marks on the floor, freeze a frame, click each mark, type its X Y in meters
+   - redo the ground points whenever the camera is moved or re-aimed
+Everything set on the dashboard is saved on the Pi and loads again after a restart.
+
+Notes:
+Positions use the bottom-center of each detection box (where the object touches the floor).
+X = sideways (right of camera centerline is +), Y = straight ahead, in meters.

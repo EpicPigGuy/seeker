@@ -1,0 +1,8 @@
+SETUP INSTRUCTIONS:
+1. Config poionts on the ground to the calibrate_distances
+2. Set calibration frame too a picture off of the camera
+3. use calibrate.py too click out points and fill in calibrate.json
+4. set camera.py model to the trained yolo model
+
+Notes:
+Currently only references bottom of object to find positions relative too the camera, could be changed

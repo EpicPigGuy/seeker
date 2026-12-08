@@ -1,0 +1,19 @@
+# Start the vision pipeline at boot on the Orange Pi.
+#   sudo cp testeye.service /etc/systemd/system/ && sudo systemctl enable --now testeye
+# EDIT: WorkingDirectory / ExecStart paths, and your team number.
+# Running as root (the default for a system service) lets webgui.py lock the CPU/NPU clocks.
+[Unit]
+Description=Testeye vision pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/orangepi/camera
+Environment=TESTEYE_TEAM=0
+ExecStart=/usr/bin/python3 /home/orangepi/camera/webgui.py
+Restart=always
+RestartSec=1
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target
